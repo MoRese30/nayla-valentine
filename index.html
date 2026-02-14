@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Nayla ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            font-family: Arial, sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            margin: 10px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #ccc;
+        }
+
+        #message {
+            font-size: 22px;
+            margin-top: 20px;
+            color: #ff4d6d;
+            font-weight: bold;
+        }
+
+        .heart {
+            position: fixed;
+            top: -10px;
+            color: red;
+            animation: fall linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+
+        /* Hidden YouTube player */
+        #player {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border: none;
+        }
+
+        /* Final Love Screen */
+        #finalScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #ff4d6d;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            color: white;
+            font-size: 3rem;
+            font-weight: bold;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 2s ease;
+            z-index: 3;
+        }
+
+        #finalScreen.show {
+            opacity: 1;
+            visibility: visible;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Nayla 💕</h1>
+    <h2>Will you be my Valentine?</h2>
+
+    <button id="yesBtn">Yes ❤️</button>
+    <button id="noBtn">No 😢</button>
+
+    <div id="message"></div>
+</div>
+
+<!-- Hidden Music Player -->
+<iframe 
+    id="player"
+    src=""
+    allow="autoplay">
+</iframe>
+
+<!-- Final Screen -->
+<div id="finalScreen">
+    I Love You, Nayla ❤️
+</div>
+
+<script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const message = document.getElementById("message");
+    const player = document.getElementById("player");
+    const finalScreen = document.getElementById("finalScreen");
+
+    yesBtn.addEventListener("click", function() {
+        message.innerHTML = "You just made me the happiest man alive ❤️";
+
+        // Start music
+        player.src = "https://www.youtube.com/embed/gSlLFx2U4qo?autoplay=1&loop=1&playlist=gSlLFx2U4qo";
+
+        startHearts();
+
+        // Show final screen after 5 seconds
+        setTimeout(() => {
+            finalScreen.classList.add("show");
+        }, 5000);
+    });
+
+    noBtn.addEventListener("mouseover", function() {
+        const x = Math.random() * window.innerWidth - 100;
+        const y = Math.random() * window.innerHeight - 50;
+        noBtn.style.position = "absolute";
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+
+    function startHearts() {
+        setInterval(() => {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+            heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }, 300);
+    }
+</script>
+
+</body>
+</html>
